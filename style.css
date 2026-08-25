@@ -136,14 +136,15 @@ nav {
 }
 
 .hero-eyebrow {
-  font-size: 0.75rem;
+  font-size: 1 rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 1.5rem;
-  font-weight: 400;
+  font-weight: 800;
   opacity: 0;
   animation: fadeUp 0.8s ease 0.2s forwards;
+  
 }
 
 @keyframes fadeUp {
@@ -170,7 +171,7 @@ nav {
 }
 
 .hero-subtitle {
-  font-size: 1.1rem;
+  font-size: 1 rem;
   color: rgba(10, 14, 20, 0.65);
   max-width: 520px;
   margin-bottom: 2.5rem;
@@ -219,14 +220,12 @@ nav {
 }
 
 .btn-primary {
-  background: var(--ink);
-  color: var(--paper);
+  background: transparent;
+  color: var(--ink);
   border-color: var(--ink);
 }
 
 .btn-primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
   color: var(--paper);
 }
 
