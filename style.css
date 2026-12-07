@@ -22,6 +22,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
   font-size: 16px;
 }
 
@@ -136,7 +137,7 @@ nav {
 }
 
 .hero-eyebrow {
-  font-size: 1 rem;
+  font-size: 1rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
@@ -171,7 +172,7 @@ nav {
 }
 
 .hero-subtitle {
-  font-size: 1 rem;
+  font-size: 1rem;
   color: rgba(10, 14, 20, 0.65);
   max-width: 520px;
   margin-bottom: 2.5rem;
@@ -241,8 +242,9 @@ nav {
 
 /* ═══ HERO RIGHT — CODE SHOWCASE ═══ */
 .hero-right {
-  position: relative;
-  height: 600px;
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
   opacity: 0;
   animation: fadeUp 0.8s ease 1s forwards;
 }
@@ -252,29 +254,20 @@ nav {
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 20px 60px rgba(10, 14, 20, 0.3);
-  position: absolute;
+  position: relative;
   font-size: 0.82rem;
 }
 
 .code-window.primary {
-  top: 0;
-  right: 0;
-  width: 480px;
+  justify-self: end;
+  width: min(100%, 480px);
   z-index: 2;
-  animation: float 6s ease-in-out infinite;
 }
 
 .code-window.secondary {
-  bottom: 60px;
-  left: 0;
-  width: 360px;
+  justify-self: start;
+  width: min(100%, 360px);
   z-index: 1;
-  animation: float 6s ease-in-out 3s infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
 }
 
 .code-header {
@@ -453,7 +446,7 @@ section {
 
 .project-image {
   position: relative;
-  aspect-ratio: 4/3;
+  aspect-ratio: 16/9;
   background: var(--code-bg);
   border: 1px solid rgba(10, 14, 20, 0.12);
   overflow: hidden;
@@ -482,6 +475,10 @@ section {
 }
 
 .project:hover .project-overlay {
+  opacity: 1;
+}
+
+.project-image:focus-within .project-overlay {
   opacity: 1;
 }
 
@@ -669,6 +666,7 @@ section {
   color: var(--ink);
   text-decoration: none;
   transition: color 0.2s;
+  overflow-wrap: anywhere;
 }
 
 .contact-item a:hover {
@@ -746,6 +744,25 @@ section {
   resize: vertical;
 }
 
+.form-note,
+.form-status {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(10, 14, 20, 0.65);
+}
+
+.form-note {
+  margin: 0 0 1.25rem;
+}
+
+.form-status {
+  margin: 1rem 0 0;
+}
+
+.form-status:empty {
+  display: none;
+}
+
 .form-submit {
   width: 100%;
   padding: 1rem;
@@ -792,6 +809,8 @@ footer {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.5rem;
 }
 
@@ -807,7 +826,7 @@ footer {
 }
 
 /* ═══ RESPONSIVE ═══ */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .hero {
     grid-template-columns: 1fr;
     gap: 3rem;
@@ -815,7 +834,7 @@ footer {
   }
 
   .hero-right {
-    height: 400px;
+    height: auto;
     width: 100%;
   }
 
@@ -823,7 +842,6 @@ footer {
   .code-window.secondary {
     width: 100%;
     position: static;
-    margin-bottom: 1.5rem;
   }
 
   .project,
@@ -843,7 +861,18 @@ footer {
 
 @media (max-width: 600px) {
   nav {
+    flex-wrap: wrap;
     padding: 0 1rem;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
   }
 
   section {
@@ -867,6 +896,24 @@ footer {
   .hero-cta {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-links {
+    gap: 0.5rem 1rem;
+  }
+}
+
+@media (hover: none) {
+  .project-overlay {
+    opacity: 1;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 1rem;
+    background: linear-gradient(
+      0deg,
+      rgba(10, 14, 20, 0.8),
+      rgba(10, 14, 20, 0)
+    );
   }
 }
 
