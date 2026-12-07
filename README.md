@@ -45,7 +45,9 @@ A modern and fully responsive personal portfolio website built using pure HTML5,
 
 ## 🔗 Live Demo
 
-(Add GitHub Pages link here after deployment)
+[View the live portfolio](https://shreyas384.github.io/My_Self/)
+
+The site deploys from `main` to GitHub Pages through `.github/workflows/deploy-pages.yml`.
 
 ## 👨‍💻 Author
 
